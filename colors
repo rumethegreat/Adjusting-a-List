@@ -1,0 +1,46 @@
+#Colors
+colors = ["red", "yellow", "blue"]
+print(colors)
+
+
+while True:
+  action = input("Would you like to adjust the list?").lower()
+  if action == "yes":
+    print("sure")
+    break
+  elif action == "no":
+    print("Ok, thats fine")
+    break
+  else:
+    print("Yes/No")
+
+while (action == "yes") and (len(colors) <= 10):
+  operation = input("What would you like?,  If not sure please type >help<").lower()
+
+  if operation == 'help':
+    help_options = ["add", "insert", "delete", "arrange", "length", "close" ]
+    for opt in help_options:
+        print(f" -{opt}")
+  elif operation == 'add':
+    addcolor = input("What do you want to add?")
+    colors.append(addcolor)
+    print(colors)
+  elif operation == "insert":
+    insertcolor = input("What do you want to insert?")
+    position = int(input("Which numerical position?"))
+    colors.insert(position, insertcolor)
+    print(colors)
+  elif operation == "delete":
+    delete_color = int(input("Which position would you like to delete?"))
+    colors.pop(delete_color)
+    print(colors)
+  elif operation == "arrange":
+    colors.sort()
+    print(colors)
+  elif operation == "length":
+    list_length = len(colors)
+    print(f"The number of elements are {list_length}")
+  elif operation == "close":
+    break
+  else:
+    print("Please type 'help'for the appropriate options")
